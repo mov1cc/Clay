@@ -1,0 +1,750 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasbor Penjualan — Claycraft Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="049a343d789f7d06===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFFFFF',
+        'on-primary': '#141313',
+        'primary-container': '#2B2A2A',
+        'on-primary-container': '#F4F0EF',
+        'secondary': '#C9C6C7',
+        'on-secondary': '#1C1B1C',
+        'secondary-container': '#313031',
+        'on-secondary-container': '#E5E1E3',
+        'accent-green': '#4BE277',
+        'background': '#141313',
+        'on-background': '#E5E2E1',
+        'surface': '#141313',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1C1B1C',
+        'surface-container': '#201F20',
+        'surface-container-high': '#2B2A2A',
+        'surface-container-highest': '#353435',
+        'on-surface': '#E5E2E1',
+        'on-surface-variant': '#A8A6AA',
+        'outline': '#717075',
+        'outline-variant': '#2E2D2F',
+        'inverse-surface': '#F4F0EF',
+        'inverse-on-surface': '#141313',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile & Tablet Top Bar -->
+    <header class="lg:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+          </div>
+          <span class="font-headline text-title-md text-primary tracking-tight" data-design-text-token="title-md">CLAYCRAFT</span>
+        </div>
+      </div>
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Pesanan</span>
+      </button>
+    </header>
+
+    <!-- Mobile Navigation Backdrop -->
+    <div id="mobile-nav-backdrop" class="fixed inset-0 z-40 bg-surface-container-lowest/80 lg:hidden" hidden></div>
+
+    <!-- Left Navigation Rail -->
+    <aside id="sidebar-nav" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full lg:translate-x-0 lg:static lg:w-60 shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg transition-transform duration-surface-enter ease-surface-enter" aria-label="Navigasi utama">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-primary leading-none" data-design-text-token="title-md">CLAYCRAFT</p>
+              <p class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="mono-sm">STUDIO MONOKROM</p>
+            </div>
+          </div>
+          <button id="mobile-close-btn" type="button" aria-label="Tutup menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Nav Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#dasbor" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dasbor</span>
+          </a>
+          
+          
+          
+          
+        </nav>
+      </div>
+
+      <!-- Studio Footer Status -->
+      <div class="pt-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Batch Desember 2026</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Slot produksi tersisa 6 figur</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Page Header -->
+      <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+        <div>
+          <h1 class="font-headline text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">Hello, Hamelia</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs text-pretty" data-design-text-token="body-md">
+            Ringkasan omzet  dan transaksi harian produk clay figure custom.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Period Selector -->
+          <div class="inline-flex items-center p-gutter-xs rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Pilih rentang waktu">
+            <button type="button" data-period="7d" class="period-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">7H</button>
+            <button type="button" data-period="30d" class="period-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm bg-primary text-on-primary transition-colors duration-state-change" aria-pressed="true">30H</button>
+            <button type="button" data-period="90d" class="period-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">90H</button>
+          </div>
+
+          <!-- Secondary Action -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-highest">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Ekspor laporan</span>
+          </button>
+
+          <!-- Primary Action (hidden on mobile since topbar has it) -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="hidden md:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Pesanan baru</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Metric Cards (4 columns on desktop, 2 on tablet, 1 on mobile) -->
+      <section aria-label="Metrik penjualan utama" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <!-- KPI 1: Total Omzet -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Total omzet</h2>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">payments</span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p id="kpi-revenue" class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">Rp 42.650.000</p>
+            <span id="kpi-revenue-delta" class="font-mono text-mono-sm text-primary bg-primary/10 border border-outline-variant px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-sm">+18,4%</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dari 62 transaksi figur custom</p>
+        </article>
+
+        <!-- KPI 2: Pesanan Aktif -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Pesanan custom aktif</h2>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">brush</span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p id="kpi-orders" class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">34 figur</p>
+            <span id="kpi-orders-delta" class="font-mono text-mono-sm text-on-surface bg-surface-container-highest border border-outline-variant px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-sm">85% kuota</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">22 sculpting • 12 antrean sketsa</p>
+        </article>
+
+        <!-- KPI 3: Rata-rata Nilai Order -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Rata-rata nilai order</h2>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">receipt_long</span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p id="kpi-aov" class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">Rp 685.000</p>
+            <span id="kpi-aov-delta" class="font-mono text-mono-sm text-primary bg-primary/10 border border-outline-variant px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-sm">+6,2%</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Didorong paket couple &amp; diorama</p>
+        </article>
+
+        <!-- KPI 4: Konversi Prospek -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Konversi prospek</h2>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">trending_up</span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p id="kpi-conv" class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">64,8%</p>
+            <span id="kpi-conv-delta" class="font-mono text-mono-sm text-primary bg-primary/10 border border-outline-variant px-gutter-sm py-gutter-xs rounded-full tabular-nums shrink-0" data-design-text-token="mono-sm">+4,1%</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">14 penawaran menunggu DP 50%</p>
+        </article>
+      </section>
+
+      <!-- Middle Section: Revenue Chart (8 cols) + Team Target & Pipeline (4 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+        <!-- Tren Omzet & Penjualan -->
+        <article data-component-id="card-chart" data-component-type="card" data-component-variant="action" class="lg:col-span-8 h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Tren omzet penjualan</h2>
+              <p id="chart-subtitle" class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">Omzet aktual vs target studio (juta Rp)</p>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Omzet aktual</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-0.5 bg-on-surface-variant inline-block border-t border-dashed border-on-surface-variant" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Target</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Monochrome SVG Bar + Target Chart -->
+          <div class="w-full pt-gutter-sm">
+            <svg id="revenue-chart" viewBox="0 0 640 220" class="w-full h-56 overflow-visible" role="img" aria-label="Grafik batang tren omzet penjualan">
+              <!-- Horizontal Gridlines -->
+              <line x1="40" y1="20" x2="620" y2="20" stroke="#2E2D2F" stroke-width="1"></line>
+              <line x1="40" y1="70" x2="620" y2="70" stroke="#2E2D2F" stroke-width="1"></line>
+              <line x1="40" y1="120" x2="620" y2="120" stroke="#2E2D2F" stroke-width="1"></line>
+              <line x1="40" y1="170" x2="620" y2="170" stroke="#2E2D2F" stroke-width="1"></line>
+
+              <!-- Y-Axis Labels -->
+              <text x="32" y="24" text-anchor="end" fill="#A8A6AA" font-family="Red Hat Mono, monospace" font-size="11">50jt</text>
+              <text x="32" y="74" text-anchor="end" fill="#A8A6AA" font-family="Red Hat Mono, monospace" font-size="11">35jt</text>
+              <text x="32" y="124" text-anchor="end" fill="#A8A6AA" font-family="Red Hat Mono, monospace" font-size="11">20jt</text>
+              <text x="32" y="174" text-anchor="end" fill="#A8A6AA" font-family="Red Hat Mono, monospace" font-size="11">0</text>
+
+              <!-- Target Dashed Line (at ~40jt) -->
+              <line x1="40" y1="50" x2="620" y2="50" stroke="#A8A6AA" stroke-width="1.5" stroke-dasharray="4 4"></line>
+
+              <!-- Bars Container (populated/updated via JS) -->
+              <g id="chart-bars"><rect x="84.7" y="88.8" width="48.0" height="81.2" rx="4" fill="#717075"></rect><text x="108.7" y="194" text-anchor="middle" fill="#A8A6AA" font-family="Instrument Sans, sans-serif" font-size="12">Jul</text><rect x="174.0" y="80.1" width="48.0" height="89.9" rx="4" fill="#717075"></rect><text x="198.0" y="194" text-anchor="middle" fill="#A8A6AA" font-family="Instrument Sans, sans-serif" font-size="12">Agu</text><rect x="263.3" y="94.6" width="48.0" height="75.4" rx="4" fill="#717075"></rect><text x="287.3" y="194" text-anchor="middle" fill="#A8A6AA" font-family="Instrument Sans, sans-serif" font-size="12">Sep</text><rect x="352.7" y="65.6" width="48.0" height="104.4" rx="4" fill="#717075"></rect><text x="376.7" y="194" text-anchor="middle" fill="#A8A6AA" font-family="Instrument Sans, sans-serif" font-size="12">Okt</text><rect x="442.0" y="56.9" width="48.0" height="113.1" rx="4" fill="#717075"></rect><text x="466.0" y="194" text-anchor="middle" fill="#A8A6AA" font-family="Instrument Sans, sans-serif" font-size="12">Nov</text><rect x="531.3" y="46.5" width="48.0" height="123.5" rx="4" fill="#FFFFFF"></rect><text x="555.3" y="194" text-anchor="middle" fill="#FFFFFF" font-family="Instrument Sans, sans-serif" font-size="12">Des</text></g>
+            </svg>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Puncak penjualan: Minggu ke-4 (Rp 12,8 jt dari pesanan paket wedding &amp; couple)</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Target bulanan: Rp 50,0 jt</span>
+          </footer>
+        </article>
+
+        <!-- Target Tim & Prospek Sales -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-4 h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Target  &amp; prospek</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kapasitas sculpting &amp; penawaran</p>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">85%</span>
+          </header>
+
+          <!-- Overall Studio Progress -->
+          <div class="flex flex-col gap-gutter-xs bg-surface-container p-gutter-md rounded border border-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Kuota Desember</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">34 / 40 figur</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- Team Breakdown -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Raka • Lead Sculptor</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">16 figur (92%)</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: 92%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Sinta • Chibi &amp; Couple</span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">12 figur (80%)</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full bg-secondary rounded-full" style="width: 80%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Dimas • Pet &amp; Bust</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 figur (75%)</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full bg-on-surface-variant rounded-full" style="width: 75%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">8 revisi sketsa aktif</span>
+            <a href="#tim" class="font-label text-label-lg text-primary hover:text-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Kelola kuota</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Bottom Section: Daily Transactions Table (7 cols) + Top Selling Clay Figures (5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+        <!-- Transaksi Harian Terbaru -->
+        <article class="lg:col-span-7 h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Transaksi harian</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pesanan clay figure custom terbaru</p>
+            </div>
+            <!-- Status Filter Tabs -->
+            <div class="inline-flex items-center gap-gutter-xs flex-wrap" role="tablist" aria-label="Filter status pesanan">
+              <button type="button" data-filter="all" class="filter-btn px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change" aria-selected="true">Semua</button>
+              <button type="button" data-filter="Selesai" class="filter-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-selected="false">Selesai</button>
+              <button type="button" data-filter="Sculpting" class="filter-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-selected="false">Sculpting</button>
+              <button type="button" data-filter="Antrean" class="filter-btn px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:text-primary font-label text-label-sm transition-colors duration-state-change" aria-selected="false">Antrean</button>
+            </div>
+          </header>
+
+          <div class="w-full overflow-x-auto border border-outline-variant rounded">
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container">
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+                      <span data-design-text-token="label-sm">ID</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+                      <span data-design-text-token="label-sm">Pelanggan &amp; Figur</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+                      <span data-design-text-token="label-sm">Status</span>
+                    </th>
+                    <th scope="col" class="py-gutter-sm px-gutter-md font-label text-label-sm text-on-surface-variant uppercase text-right">
+                      <span data-design-text-token="label-sm">Nilai</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-body" class="divide-y divide-outline-variant">
+                  <tr data-status="Selesai" class="transition-colors duration-state-change hover:bg-surface-container">
+                    <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-md">#CF-2084</span>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md">
+                      <div class="font-body text-body-md text-primary" data-design-text-token="body-md">Nadia Pratama</div>
+                      <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Chibi Couple 15cm + Base</div>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md">
+                      <span data-component-id="badge-status-done" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary/10 text-primary border border-outline-variant font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Selesai</span>
+                      </span>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-primary text-right tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-md">Rp 780.000</span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="Sculpting" class="transition-colors duration-state-change hover:bg-surface-container">
+                    <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-md">#CF-2083</span>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md">
+                      <div class="font-body text-body-md text-primary" data-design-text-token="body-md">Bagus Wijaya</div>
+                      <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pet Bust Golden Retriever</div>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md">
+                      <span data-component-id="badge-status-progress" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface border border-outline-variant font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Sculpting</span>
+                      </span>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-primary text-right tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-md">Rp 540.000</span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="Sculpting" class="transition-colors duration-state-change hover:bg-surface-container">
+                    <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-md">#CF-2082</span>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md">
+                      <div class="font-body text-body-md text-primary" data-design-text-token="body-md">Clara Tanuwijaya</div>
+                      <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Desk Mascot Custom 12cm</div>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md">
+                      <span data-component-id="badge-status-progress" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-on-surface border border-outline-variant font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Sculpting</span>
+                      </span>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-primary text-right tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-md">Rp 450.000</span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="Antrean" class="transition-colors duration-state-change hover:bg-surface-container">
+                    <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-md">#CF-2081</span>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md">
+                      <div class="font-body text-body-md text-primary" data-design-text-token="body-md">Hendra Kusuma</div>
+                      <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Family Set 4 Figur + Kotak Akrilik</div>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md">
+                      <span data-component-id="badge-status-queue" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-transparent text-on-surface-variant border border-outline font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Antrean</span>
+                      </span>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-primary text-right tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-md">Rp 1.450.000</span>
+                    </td>
+                  </tr>
+
+                  <tr data-status="Selesai" class="transition-colors duration-state-change hover:bg-surface-container">
+                    <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-on-surface-variant tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-md">#CF-2080</span>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md">
+                      <div class="font-body text-body-md text-primary" data-design-text-token="body-md">Maya Lestari</div>
+                      <div class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Wedding Cake Topper Monokrom</div>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md">
+                      <span data-component-id="badge-status-done" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary/10 text-primary border border-outline-variant font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Selesai</span>
+                      </span>
+                    </td>
+                    <td class="py-gutter-sm px-gutter-md font-mono text-mono-md text-primary text-right tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="mono-md">Rp 920.000</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Produk Terlaris -->
+        <article class="lg:col-span-5 h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Produk terlaris</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kategori clay figure custom teratas</p>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">103 unit</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- Top Product 1 -->
+            <a href="#produk-chibi" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmmMfmrrn4IkDLCSqyCNvLa5DP8hV2sj1pmVB3MifjAyC42XXqyDUVyZAQ06ZE83_AvK1p0q0qqeMLamp8CoN-qMCRsSGARWz3w4AvASswYUcTfSq-2hgswmuPdgbCKmMMlILn2O0a_IFF5XVv4j_GoA_Nq2xZJyLPFnD1aADBnKBtiN0gHtTgmMQ93GJark6ByZR3YGG0sfGNeDRVGvQehnKJqeaeRsv0geLj_GwCy3pSDAGfCnKiDL2S" alt="Clay Chibi Couple Custom" class="w-14 h-14 rounded-sm object-cover border border-outline-variant shrink-0" data-stitch-original-src="dfec1efc289d5fad===../../images/clay_chibi_couple.jpg">
+              <div class="flex-1 min-w-0">
+                <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Chibi Couple Custom</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">48 unit • Skala 15cm</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">Rp 18,2 jt</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">43% omzet</p>
+              </div>
+            </a>
+
+            <!-- Top Product 2 -->
+            <a href="#produk-pet" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAo0Q09xAIRLVfuRSccqBaWSpN3lbrAzoJXegGWTlqkTanRXLXvFxXX6_b0kPZl15He2DaMDJ7slt9RCfJ5HGHHjYgvlsdgF2d7xSQ4d6oHoyZTA0WaFzGg8IFTG5U3lE_y21bx38cKN8JsE_WfFivuQRlNv8BG00ZxYMuwqQjj3XjkgaMsxeje70tK-UocnnzmpHiv8MvKD73B4D2D4Gv3qmSTfgHN9VC2NZGoGiQCAtwKhXqu" alt="Pet Bust Miniature Clay" class="w-14 h-14 rounded-sm object-cover border border-outline-variant shrink-0" data-stitch-original-src="8c80218994c9148d===../../images/clay_pet_bust.jpg">
+              <div class="flex-1 min-w-0">
+                <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Pet Bust Miniature</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">31 unit • Detail bulu halus</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">Rp 13,4 jt</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">31% omzet</p>
+              </div>
+            </a>
+
+            <!-- Top Product 3 -->
+            <a href="#produk-mascot" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXFnO-k6onMd3vmx71iH-QgFwHMMQLtN7rhnkDOCY1YV9jjIUuaspaOW8VIUA-xOWgdqWwHeqIkGSjATWVRNFTnjyldqOyZhNDoZpzMOjn8aaM6Gq6GjaOwXeBbWyad10bo4gZzNfG7PxQGNfGAZiWj0IfXvrCOiPvknbeRSPUtotQEKikYBKf3V01coVs_CrwYEMbiV1rdOYwtORT5Y5AVcUcRQI5qLInqCP8gRAgZN14wubOuu5K4lc" alt="Desk Mascot Figur" class="w-14 h-14 rounded-sm object-cover border border-outline-variant shrink-0" data-stitch-original-src="9bbe097001b6d859===../../images/clay_desk_mascot.jpg">
+              <div class="flex-1 min-w-0">
+                <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Desk Mascot Figur</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">24 unit • Edisi korporat</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">Rp 11,0 jt</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">26% omzet</p>
+              </div>
+            </a>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Margin rata-rata: 58%</span>
+            <a href="#katalog" class="font-label text-label-lg text-primary hover:text-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Semua produk</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile drawer toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var closeBtn = document.getElementById('mobile-close-btn');
+      var sidebar = document.getElementById('sidebar-nav');
+      var backdrop = document.getElementById('mobile-nav-backdrop');
+
+      function openNav() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      }
+
+      function closeNav() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+
+      if (menuBtn) menuBtn.addEventListener('click', openNav);
+      if (closeBtn) closeBtn.addEventListener('click', closeNav);
+      if (backdrop) backdrop.addEventListener('click', closeNav);
+
+      // Period switcher data
+      var periodData = {
+        '7d': {
+          revenue: 'Rp 11.420.000',
+          revenueDelta: '+9,2%',
+          orders: '14 figur',
+          ordersDelta: '70% kuota',
+          aov: 'Rp 710.000',
+          aovDelta: '+3,8%',
+          conv: '68,0%',
+          convDelta: '+5,4%',
+          bars: [
+            { label: 'Sen', val: 1.4, max: 3 },
+            { label: 'Sel', val: 1.8, max: 3 },
+            { label: 'Rab', val: 1.2, max: 3 },
+            { label: 'Kam', val: 2.1, max: 3 },
+            { label: 'Jum', val: 1.9, max: 3 },
+            { label: 'Sab', val: 2.4, max: 3 },
+            { label: 'Min', val: 0.6, max: 3 }
+          ]
+        },
+        '30d': {
+          revenue: 'Rp 42.650.000',
+          revenueDelta: '+18,4%',
+          orders: '34 figur',
+          ordersDelta: '85% kuota',
+          aov: 'Rp 685.000',
+          aovDelta: '+6,2%',
+          conv: '64,8%',
+          convDelta: '+4,1%',
+          bars: [
+            { label: 'Jul', val: 28, max: 50 },
+            { label: 'Agu', val: 31, max: 50 },
+            { label: 'Sep', val: 26, max: 50 },
+            { label: 'Okt', val: 36, max: 50 },
+            { label: 'Nov', val: 39, max: 50 },
+            { label: 'Des', val: 42.6, max: 50 }
+          ]
+        },
+        '90d': {
+          revenue: 'Rp 118.400.000',
+          revenueDelta: '+24,1%',
+          orders: '96 figur',
+          ordersDelta: '92% kuota',
+          aov: 'Rp 660.000',
+          aovDelta: '+8,5%',
+          conv: '61,5%',
+          convDelta: '+2,9%',
+          bars: [
+            { label: 'Okt M1', val: 34, max: 50 },
+            { label: 'Okt M3', val: 38, max: 50 },
+            { label: 'Nov M1', val: 36, max: 50 },
+            { label: 'Nov M3', val: 42, max: 50 },
+            { label: 'Des M1', val: 44, max: 50 },
+            { label: 'Des M2', val: 48, max: 50 }
+          ]
+        }
+      };
+
+      function renderChart(bars) {
+        var container = document.getElementById('chart-bars');
+        if (!container) return;
+        container.innerHTML = '';
+        var startX = 64;
+        var totalWidth = 536;
+        var slotWidth = totalWidth / bars.length;
+        var barWidth = Math.min(48, slotWidth * 0.55);
+
+        bars.forEach(function (item, idx) {
+          var ratio = Math.min(1, item.val / item.max);
+          var barHeight = Math.max(8, ratio * 145);
+          var x = startX + idx * slotWidth + (slotWidth - barWidth) / 2;
+          var y = 170 - barHeight;
+          var isLatest = idx === bars.length - 1;
+
+          var rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', x.toFixed(1));
+          rect.setAttribute('y', y.toFixed(1));
+          rect.setAttribute('width', barWidth.toFixed(1));
+          rect.setAttribute('height', barHeight.toFixed(1));
+          rect.setAttribute('rx', '4');
+          rect.setAttribute('fill', isLatest ? '#FFFFFF' : '#717075');
+          container.appendChild(rect);
+
+          var label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          label.setAttribute('x', (x + barWidth / 2).toFixed(1));
+          label.setAttribute('y', '194');
+          label.setAttribute('text-anchor', 'middle');
+          label.setAttribute('fill', isLatest ? '#FFFFFF' : '#A8A6AA');
+          label.setAttribute('font-family', 'Instrument Sans, sans-serif');
+          label.setAttribute('font-size', '12');
+          label.textContent = item.label;
+          container.appendChild(label);
+        });
+      }
+
+      renderChart(periodData['30d'].bars);
+
+      var periodButtons = document.querySelectorAll('.period-btn');
+      periodButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-period');
+          var data = periodData[key];
+          if (!data) return;
+
+          periodButtons.forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('text-on-surface-variant');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('text-on-surface-variant');
+          btn.setAttribute('aria-pressed', 'true');
+
+          document.getElementById('kpi-revenue').textContent = data.revenue;
+          document.getElementById('kpi-revenue-delta').textContent = data.revenueDelta;
+          document.getElementById('kpi-orders').textContent = data.orders;
+          document.getElementById('kpi-orders-delta').textContent = data.ordersDelta;
+          document.getElementById('kpi-aov').textContent = data.aov;
+          document.getElementById('kpi-aov-delta').textContent = data.aovDelta;
+          document.getElementById('kpi-conv').textContent = data.conv;
+          document.getElementById('kpi-conv-delta').textContent = data.convDelta;
+
+          renderChart(data.bars);
+        });
+      });
+
+      // Transaction status filter
+      var filterButtons = document.querySelectorAll('.filter-btn');
+      var rows = document.querySelectorAll('#transactions-body tr');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var status = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          btn.setAttribute('aria-selected', 'true');
+
+          rows.forEach(function (row) {
+            var rowStatus = row.getAttribute('data-status');
+            row.hidden = !(status === 'all' || rowStatus === status);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

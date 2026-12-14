@@ -1,0 +1,6 @@
+{
+  "name": "Claycraft Studio — Dasbor Penjualan",
+  "description": "Dasbor penjualan dan kapasitas produksi studio figur clay custom Claycraft Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
