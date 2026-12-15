@@ -1,13 +1,15 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatedNumber } from './components/AnimatedNumber';
+import { CursorGlow } from './components/CursorGlow';
 import {
   CatalogModal,
-  NewOrderModal,
   OrderDetailModal,
   ProductDetailModal,
   QuotaModal,
 } from './components/DashboardModals';
+import { GlowCard } from './components/GlowCard';
+import { GreetingRotator } from './components/GreetingRotator';
 import { ProductImage } from './components/ProductImage';
 import { RevenueChart } from './components/RevenueChart';
 import {
@@ -69,8 +71,6 @@ export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   // Modal states
-  const [newOrderOpen, setNewOrderOpen] = useState(false);
-  const [preselectedProduct, setPreselectedProduct] = useState<ClayProduct | null>(null);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [quotaModalOpen, setQuotaModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<ClayProduct | null>(null);
@@ -151,31 +151,6 @@ export default function App() {
     [featuredProducts],
   );
 
-  const handleCreateOrder = (input: Omit<ClayTransaction, 'id' | 'date'>) => {
-    const maxNumericId = transactions.reduce((max, item) => {
-      const n = Number(item.id.replace(/[^\d]/g, ''));
-      return Number.isFinite(n) && n > max ? n : max;
-    }, 2084);
-    const nextOrder: ClayTransaction = {
-      ...input,
-      id: `#CF-${maxNumericId + 1}`,
-      date: '14 Des 2026',
-    };
-    setTransactions((prev) => [nextOrder, ...prev]);
-
-    if (input.status !== 'Selesai') {
-      setSculptors((prev) =>
-        prev.map((m) =>
-          m.name === input.sculptor
-            ? { ...m, figures: m.figures + 1, initialPct: undefined }
-            : m,
-        ),
-      );
-    }
-
-    showToast(`Pesanan ${nextOrder.id} atas nama ${nextOrder.customer} berhasil dicatat.`);
-  };
-
   const handleUpdateOrderStatus = (id: string, nextStatus: OrderStatus) => {
     setTransactions((prev) =>
       prev.map((item) => (item.id === id ? { ...item, status: nextStatus } : item)),
@@ -193,47 +168,6 @@ export default function App() {
   const handleDeleteOrder = (id: string) => {
     setTransactions((prev) => prev.filter((item) => item.id !== id));
     showToast(`Transaksi ${id} dihapus dari daftar.`);
-  };
-
-  const handleExportReport = () => {
-    const headerLines = [
-      'Claycraft Studio — Laporan Penjualan',
-      `Periode,${snapshot.label}`,
-      `Total Omzet,${formatRupiah(computedRevenue)}`,
-      `Pesanan Aktif,${computedActiveOrders} figur`,
-      `Rata-rata Nilai Order,${formatRupiah(computedAov)}`,
-      `Konversi Prospek,${snapshot.conv}`,
-      '',
-      'ID,Pelanggan,Figur,Status,Sculptor,Tanggal,Nilai (Rp)',
-    ];
-    const rowLines = transactions.map((t) => {
-      const safe = (v: string) => `"${v.replace(/"/g, '""')}"`;
-      return [
-        safe(t.id),
-        safe(t.customer),
-        safe(t.figure),
-        safe(t.status),
-        safe(t.sculptor),
-        safe(t.date),
-        String(t.amount),
-      ].join(',');
-    });
-    const csvContent = '\uFEFF' + [...headerLines, ...rowLines].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', `claycraft-studio-laporan-${period}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-    showToast(`Laporan periode ${snapshot.label} berhasil diunduh (.csv).`);
-  };
-
-  const openNewOrder = (product: ClayProduct | null = null) => {
-    setPreselectedProduct(product);
-    setNewOrderOpen(true);
   };
 
   const renderStatusBadge = (status: OrderStatus) => {
@@ -274,41 +208,33 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col lg:flex-row bg-surface text-on-surface font-body">
+      <div className="relative min-h-screen flex flex-col lg:flex-row bg-surface text-on-surface font-body">
+        <CursorGlow />
+        <div className="relative z-10 min-h-screen w-full flex flex-col lg:flex-row">
       {/* Mobile & Tablet Top Bar */}
-      <header className="lg:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <header className="lg:hidden sticky top-0 z-30 bg-[#0B0B0C]/70 backdrop-blur-2xl border-b border-white/25 shadow-[inset_0_-1px_14px_rgba(255,255,255,0.12),0_4px_20px_rgba(0,0,0,0.45)] px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
         <div className="flex items-center gap-gutter-sm">
           <button
             type="button"
             onClick={() => setMobileNavOpen(true)}
             aria-label="Buka menu navigasi"
-            className="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface border border-outline-variant transition-colors duration-120 ease-out hover:bg-surface-container-high"
+            className="inline-flex items-center justify-center w-9 h-9 rounded bg-white/10 text-primary border border-white/15 transition-colors duration-120 ease-out hover:bg-white/15"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               menu
             </span>
           </button>
           <div className="flex items-center gap-gutter-sm">
-            <div className="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                deployed_code
-              </span>
-            </div>
-            <span className="font-headline text-title-md text-primary tracking-tight whitespace-nowrap">
+            <img
+              src="/assets/aistudio/claycraft_logo.png"
+              alt="Logo Claycraft Studio"
+              className="w-7 h-7 object-contain shrink-0"
+            />
+            <span className="font-headline text-title-md text-primary tracking-tight whitespace-nowrap font-bold">
               CLAYCRAFT
             </span>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => openNewOrder(null)}
-          className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-120 ease-out hover:bg-secondary whitespace-nowrap shrink-0"
-        >
-          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-            add
-          </span>
-          <span>Pesanan</span>
-        </button>
       </header>
 
       {/* Mobile Navigation Backdrop */}
@@ -323,21 +249,47 @@ export default function App() {
       {/* Left Navigation Rail */}
       <aside
         aria-label="Navigasi utama"
-        className={`fixed inset-y-0 left-0 z-50 w-64 lg:translate-x-0 lg:static lg:w-60 shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-gutter-lg transition-transform duration-220 ease-[cubic-bezier(0.2,0,0,1)] ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 overflow-hidden rounded-r-2xl lg:translate-x-0 lg:sticky lg:top-4 lg:my-4 lg:ml-4 lg:w-60 shrink-0 min-h-screen lg:min-h-0 lg:h-[calc(100vh-2rem)] lg:rounded-2xl bg-[#0B0B0C]/65 backdrop-blur-2xl flex flex-col justify-between p-gutter-lg transition-transform duration-220 ease-[cubic-bezier(0.2,0,0,1)] ${
           mobileNavOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
+        style={{
+          boxShadow:
+            'inset 0 0 28px rgba(255, 255, 255, 0.16), inset 0 0 8px rgba(255, 255, 255, 0.22), 0 20px 50px rgba(0, 0, 0, 0.55)',
+        }}
       >
-        <div className="flex flex-col gap-gutter-xl">
+        {/* Diagonal frosted sheen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[inherit]"
+          style={{
+            background:
+              'radial-gradient(115% 85% at 100% 90%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 38%, rgba(255, 255, 255, 0) 68%), radial-gradient(75% 55% at 8% 4%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 62%)',
+          }}
+        />
+        {/* Directional 1.5px white specular border */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] p-[1.5px]"
+          style={{
+            background:
+              'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 28%, rgba(255, 255, 255, 0.2) 55%, rgba(255, 255, 255, 0.45) 78%, rgba(255, 255, 255, 0.95) 100%)',
+            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+            WebkitMaskComposite: 'xor',
+            maskComposite: 'exclude',
+          }}
+        />
+
+        <div className="relative z-10 flex flex-col gap-gutter-xl">
           {/* Brand Mark */}
           <div className="flex items-center justify-between gap-gutter-sm">
             <div className="flex items-center gap-gutter-sm">
-              <div className="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                  deployed_code
-                </span>
-              </div>
+              <img
+                src="/assets/aistudio/claycraft_logo.png"
+                alt="Logo Claycraft Studio"
+                className="w-8 h-8 object-contain shrink-0"
+              />
               <div>
-                <p className="font-headline text-title-md text-primary leading-none">CLAYCRAFT</p>
+                <p className="font-headline text-title-md text-primary font-bold leading-none">CLAYCRAFT</p>
                 <p className="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs">STUDIO MONOKROM</p>
               </div>
             </div>
@@ -356,20 +308,20 @@ export default function App() {
           {/* Primary Nav Links */}
           <nav className="flex flex-col gap-gutter-xs">
             <a
-              href="#dasbor"
+              href="#dashboard"
               onClick={() => setMobileNavOpen(false)}
-              className="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-120"
+              className="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg shadow-sm transition-colors duration-120 hover:bg-white/90"
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                 dashboard
               </span>
-              <span>Dasbor</span>
+              <span>Dashboard</span>
             </a>
           </nav>
         </div>
 
         {/* Studio Footer Status */}
-        <div className="pt-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <div className="relative z-10 pt-gutter-lg border-t border-white/15 flex flex-col gap-gutter-xs">
           <div className="flex items-center gap-gutter-sm">
             <span className="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true" />
             <span className="font-label text-label-sm text-primary">Batch Desember 2026</span>
@@ -381,11 +333,13 @@ export default function App() {
       </aside>
 
       {/* Main Content Area */}
-      <main id="dasbor" className="flex-1 min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+      <main id="dashboard" className="flex-1 min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
         {/* Page Header */}
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
           <div>
-            <h1 className="font-headline text-headline-lg text-primary text-balance">Hello, Hamelia</h1>
+            <h1 className="font-headline text-headline-lg text-primary text-balance" aria-label="Hi, Hamelia">
+              <GreetingRotator name="Hamelia" />
+            </h1>
             <p className="font-body text-body-md text-on-surface-variant mt-gutter-xs text-pretty">
               Ringkasan omzet dan transaksi harian produk clay figure custom.
             </p>
@@ -424,32 +378,6 @@ export default function App() {
                 );
               })}
             </div>
-
-            {/* Secondary Action */}
-            <motion.button
-              type="button"
-              onClick={handleExportReport}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-120 ease-out hover:bg-surface-container-highest whitespace-nowrap shrink-0"
-            >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                download
-              </span>
-              <span>Ekspor laporan</span>
-            </motion.button>
-
-            {/* Primary Action (hidden on mobile since topbar has it) */}
-            <motion.button
-              type="button"
-              onClick={() => openNewOrder(null)}
-              whileTap={{ scale: 0.98 }}
-              className="hidden md:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-120 ease-out hover:bg-secondary whitespace-nowrap shrink-0"
-            >
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                add
-              </span>
-              <span>Pesanan baru</span>
-            </motion.button>
           </div>
         </header>
 
@@ -459,18 +387,15 @@ export default function App() {
           className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch"
         >
           {/* KPI 1: Total Omzet */}
-          <motion.article
+          <GlowCard
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             whileHover={{ y: -2 }}
             transition={{ duration: 0.28, delay: 0.03, ease: [0.16, 1, 0.3, 1] }}
-            className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-150 hover:border-outline"
+            className="h-full bg-surface-container-low/75 backdrop-blur-[6px] border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-150 hover:border-outline"
           >
             <header className="flex items-center justify-between gap-gutter-sm">
               <h2 className="font-label text-label-lg text-primary">Total omzet</h2>
-              <span className="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">
-                payments
-              </span>
             </header>
             <div className="flex items-center justify-between gap-gutter-sm">
               <p className="font-mono text-mono-lg text-primary tabular-nums">
@@ -483,21 +408,18 @@ export default function App() {
             <p className="font-body text-body-sm text-on-surface-variant">
               Dari <AnimatedNumber value={computedTxCount} /> transaksi figur custom
             </p>
-          </motion.article>
+          </GlowCard>
 
           {/* KPI 2: Pesanan Aktif */}
-          <motion.article
+          <GlowCard
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             whileHover={{ y: -2 }}
             transition={{ duration: 0.28, delay: 0.07, ease: [0.16, 1, 0.3, 1] }}
-            className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-150 hover:border-outline"
+            className="h-full bg-surface-container-low/75 backdrop-blur-[6px] border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-150 hover:border-outline"
           >
             <header className="flex items-center justify-between gap-gutter-sm">
               <h2 className="font-label text-label-lg text-on-surface-variant">Pesanan custom aktif</h2>
-              <span className="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">
-                brush
-              </span>
             </header>
             <div className="flex items-center justify-between gap-gutter-sm">
               <p className="font-mono text-mono-lg text-primary tabular-nums">
@@ -510,21 +432,18 @@ export default function App() {
             <p className="font-body text-body-sm text-on-surface-variant">
               <AnimatedNumber value={computedSculpting} /> sculpting • <AnimatedNumber value={computedQueue} /> antrean sketsa
             </p>
-          </motion.article>
+          </GlowCard>
 
           {/* KPI 3: Rata-rata Nilai Order */}
-          <motion.article
+          <GlowCard
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             whileHover={{ y: -2 }}
             transition={{ duration: 0.28, delay: 0.11, ease: [0.16, 1, 0.3, 1] }}
-            className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-150 hover:border-outline"
+            className="h-full bg-surface-container-low/75 backdrop-blur-[6px] border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-150 hover:border-outline"
           >
             <header className="flex items-center justify-between gap-gutter-sm">
               <h2 className="font-label text-label-lg text-on-surface-variant">Rata-rata nilai order</h2>
-              <span className="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">
-                receipt_long
-              </span>
             </header>
             <div className="flex items-center justify-between gap-gutter-sm">
               <p className="font-mono text-mono-lg text-primary tabular-nums">
@@ -535,21 +454,18 @@ export default function App() {
               </span>
             </div>
             <p className="font-body text-body-sm text-on-surface-variant">Didorong paket couple &amp; diorama</p>
-          </motion.article>
+          </GlowCard>
 
           {/* KPI 4: Konversi Prospek */}
-          <motion.article
+          <GlowCard
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             whileHover={{ y: -2 }}
             transition={{ duration: 0.28, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-150 hover:border-outline"
+            className="h-full bg-surface-container-low/75 backdrop-blur-[6px] border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-150 hover:border-outline"
           >
             <header className="flex items-center justify-between gap-gutter-sm">
               <h2 className="font-label text-label-lg text-on-surface-variant">Konversi prospek</h2>
-              <span className="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">
-                trending_up
-              </span>
             </header>
             <div className="flex items-center justify-between gap-gutter-sm">
               <p className="font-mono text-mono-lg text-primary tabular-nums">
@@ -565,17 +481,17 @@ export default function App() {
             <p className="font-body text-body-sm text-on-surface-variant text-balance">
               <AnimatedNumber value={snapshot.pendingDpCount} /> penawaran menunggu DP 50%
             </p>
-          </motion.article>
+          </GlowCard>
         </section>
 
         {/* Middle Section: Revenue Chart (8 cols) + Team Target & Pipeline (4 cols) */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
           {/* Tren Omzet & Penjualan */}
-          <motion.article
+          <GlowCard
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-8 h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md"
+            className="lg:col-span-8 h-full bg-surface-container-low/75 backdrop-blur-[6px] border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md"
           >
             <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
               <div>
@@ -610,15 +526,15 @@ export default function App() {
               <span className="font-body text-body-sm text-on-surface-variant">{snapshot.peakSummary}</span>
               <span className="font-mono text-mono-sm text-primary tabular-nums">{snapshot.targetSummary}</span>
             </footer>
-          </motion.article>
+          </GlowCard>
 
           {/* Target Tim & Prospek Sales */}
-          <motion.article
+          <GlowCard
             id="tim"
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4 h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md"
+            className="lg:col-span-4 h-full bg-surface-container-low/75 backdrop-blur-[6px] border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md"
           >
             <header className="flex items-start justify-between gap-gutter-sm">
               <div>
@@ -693,17 +609,17 @@ export default function App() {
                 Kelola kuota
               </button>
             </footer>
-          </motion.article>
+          </GlowCard>
         </section>
 
         {/* Bottom Section: Daily Transactions Table (7 cols) + Top Selling Clay Figures (5 cols) */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
           {/* Transaksi Harian Terbaru */}
-          <motion.article
+          <GlowCard
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md"
+            className="lg:col-span-7 h-full bg-surface-container-low/75 backdrop-blur-[6px] border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md"
           >
             <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
               <div>
@@ -820,15 +736,15 @@ export default function App() {
                 </tbody>
               </table>
             </div>
-          </motion.article>
+          </GlowCard>
 
           {/* Produk Terlaris */}
-          <motion.article
+          <GlowCard
             id="katalog"
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md"
+            className="lg:col-span-5 h-full bg-surface-container-low/75 backdrop-blur-[6px] border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md"
           >
             <header className="flex items-center justify-between gap-gutter-sm">
               <div>
@@ -874,20 +790,11 @@ export default function App() {
                 Semua produk
               </button>
             </footer>
-          </motion.article>
+          </GlowCard>
         </section>
       </main>
 
       {/* Interactive Modals */}
-      <NewOrderModal
-        open={newOrderOpen}
-        onClose={() => setNewOrderOpen(false)}
-        products={CLAY_PRODUCTS}
-        sculptors={sculptors}
-        initialProduct={preselectedProduct}
-        onCreateOrder={handleCreateOrder}
-      />
-
       <OrderDetailModal
         order={selectedOrder}
         onClose={() => setSelectedOrderId(null)}
@@ -912,7 +819,6 @@ export default function App() {
       <ProductDetailModal
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
-        onOrderProduct={(product) => openNewOrder(product)}
       />
 
       <CatalogModal
@@ -941,7 +847,8 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+        </div>
+      </div>
     </MotionConfig>
   );
 }

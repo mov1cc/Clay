@@ -40,16 +40,16 @@ export function RevenueChart({
         <line x1="40" y1="170" x2="620" y2="170" stroke="#2E2D2F" strokeWidth="1" />
 
         {/* Y-Axis Labels */}
-        <text x="32" y="24" textAnchor="end" fill="#A8A6AA" fontFamily="Red Hat Mono, monospace" fontSize="11">
+        <text x="32" y="24" textAnchor="end" fill="#A8A6AA" fontFamily="Roboto, sans-serif" style={{ fontVariantNumeric: 'tabular-nums' }} fontSize="11">
           {yAxisLabels[0]}
         </text>
-        <text x="32" y="74" textAnchor="end" fill="#A8A6AA" fontFamily="Red Hat Mono, monospace" fontSize="11">
+        <text x="32" y="74" textAnchor="end" fill="#A8A6AA" fontFamily="Roboto, sans-serif" style={{ fontVariantNumeric: 'tabular-nums' }} fontSize="11">
           {yAxisLabels[1]}
         </text>
-        <text x="32" y="124" textAnchor="end" fill="#A8A6AA" fontFamily="Red Hat Mono, monospace" fontSize="11">
+        <text x="32" y="124" textAnchor="end" fill="#A8A6AA" fontFamily="Roboto, sans-serif" style={{ fontVariantNumeric: 'tabular-nums' }} fontSize="11">
           {yAxisLabels[2]}
         </text>
-        <text x="32" y="174" textAnchor="end" fill="#A8A6AA" fontFamily="Red Hat Mono, monospace" fontSize="11">
+        <text x="32" y="174" textAnchor="end" fill="#A8A6AA" fontFamily="Roboto, sans-serif" style={{ fontVariantNumeric: 'tabular-nums' }} fontSize="11">
           {yAxisLabels[3]}
         </text>
 
@@ -114,7 +114,7 @@ export function RevenueChart({
                   y="194"
                   textAnchor="middle"
                   fill={isLatest || isHovered ? '#FFFFFF' : '#A8A6AA'}
-                  fontFamily="Instrument Sans, sans-serif"
+                  fontFamily="Roboto, sans-serif"
                   fontSize="12"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -147,7 +147,8 @@ export function RevenueChart({
                         y={Math.max(20, y - 16)}
                         textAnchor="middle"
                         fill="#FFFFFF"
-                        fontFamily="Red Hat Mono, monospace"
+                        fontFamily="Roboto, sans-serif"
+                        style={{ fontVariantNumeric: 'tabular-nums' }}
                         fontSize="11"
                         fontWeight="500"
                       >

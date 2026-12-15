@@ -25,12 +25,12 @@
   --color-inverse-surface: #F4F0EF;
   --color-inverse-on-surface: #141313;
 
-  --font-display: "Alata", sans-serif;
-  --font-headline: "Alata", sans-serif;
-  --font-title: "Instrument Sans", sans-serif;
-  --font-body: "Instrument Sans", sans-serif;
-  --font-label: "Instrument Sans", sans-serif;
-  --font-mono: "Red Hat Mono", monospace;
+  --font-display: "Roboto", sans-serif;
+  --font-headline: "Roboto", sans-serif;
+  --font-title: "Roboto", sans-serif;
+  --font-body: "Roboto", sans-serif;
+  --font-label: "Roboto", sans-serif;
+  --font-mono: "Roboto", sans-serif;
 
   --spacing-gutter-xs: 4px;
   --spacing-gutter-sm: 8px;
@@ -118,6 +118,10 @@
   direction: ltr;
   vertical-align: middle;
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
